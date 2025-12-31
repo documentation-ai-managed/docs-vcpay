@@ -1,0 +1,110 @@
+---
+title: Introduction to VCpay
+description: Discover VCpay, a seamless payment service for Russian users to access international subscriptions like ChatGPT and Midjourney with ease and security.
+---
+
+## Overview
+
+VCpay provides Russian card holders with a straightforward way to pay for foreign subscriptions. You gain secure access to services like ChatGPT, Claude, Midjourney, and Cursor without dealing with exchange rate hassles or payment blocks. Enjoy fast transactions and low fees that make international payments simple and affordable.
+
+## Key Features
+
+VCpay stands out with features designed for reliability and convenience.
+
+<Columns cols={3}>
+  <Card title="Fast Processing" icon="zap" href="#quick-start">
+    Transactions complete in seconds, so you access your subscriptions immediately.
+  </Card>
+  <Card title="Low Fees" icon="trending-down" href="/pricing">
+    Pay minimal conversion fees—much lower than traditional banks.
+  </Card>
+  <Card title="High Security" icon="shield" href="/security">
+    Bank-grade encryption protects your card details and transactions.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  VCpay supports major Russian cards like Visa, Mastercard, and Mir for seamless compatibility.
+</Callout>
+
+## Supported Services
+
+VCpay works with popular AI and creative tools. Switch between services effortlessly.
+
+<Tabs>
+  <Tab title="ChatGPT" icon="bot">
+    Pay for ChatGPT Plus directly. No VPN or workarounds needed.
+  </Tab>
+  <Tab title="Claude" icon="brain">
+    Subscribe to Claude Pro with one-click payments from your Russian card.
+  </Tab>
+  <Tab title="Midjourney" icon="image">
+    Fund your Midjourney account securely for unlimited image generations.
+  </Tab>
+  <Tab title="Cursor" icon="code">
+    Access Cursor AI coding assistant subscriptions without restrictions.
+  </Tab>
+</Tabs>
+
+## Why Choose VCpay
+
+You select VCpay for its focus on Russian users facing international payment barriers. Unlike banks with high fees and rejections, VCpay handles currency conversion transparently. Track all payments in a simple dashboard at `https://dashboard.vcpay.com`. Rest easy with 24/7 support and instant refunds for failed charges.
+
+## Quick Start
+
+Get started in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://vcpay.com` and create your free account with email verification.
+  </Step>
+  <Step title="Add Card" icon="credit-card">
+    Enter your Russian card details. VCpay verifies without charging.
+  </Step>
+  <Step title="Pay for Subscription" icon="shopping-cart">
+    Select your service, enter the amount, and confirm. Funds transfer instantly.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.vcpay.com/v1/payments \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "amount": 20.00,
+      "currency": "USD",
+      "service": "chatgpt"
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.vcpay.com/v1/payments', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      amount: 20.00,
+      currency: 'USD',
+      service: 'chatgpt'
+    })
+  });
+  const data = await response.json();
+  ```
+</CodeGroup>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="book-open" href="/quickstart">
+    Detailed setup instructions.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your account.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Ready to pay? Head to the [dashboard](https://dashboard.vcpay.com) now.
+</Callout>

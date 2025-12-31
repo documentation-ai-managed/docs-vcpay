@@ -1,0 +1,116 @@
+---
+title: VCpay Features
+description: Explore the core features of VCpay that make paying for international services simple, secure, and affordable for Russian users.
+---
+
+## Overview
+
+VCpay simplifies payments for Russian card holders accessing global services like ChatGPT, Claude, Midjourney, and Cursor. You avoid exchange rate hassles and high fees with our streamlined platform. Focus on your subscriptions while we handle security, conversion, and management.
+
+## Key Features
+
+Discover the standout capabilities that set VCpay apart.
+
+<Columns cols={2}>
+  <Card title="Secure Payments" icon="shield" href="#secure-payments">
+    PCI DSS compliant processing with end-to-end encryption protects your data.
+  </Card>
+  <Card title="Auto Conversion" icon="dollar-sign" href="#auto-conversion">
+    Real-time RUB to USD/EUR conversion at competitive rates.
+  </Card>
+  <Card title="Dashboard" icon="monitor-dashboard" href="#dashboard">
+    Centralized view to track, renew, and cancel subscriptions effortlessly.
+  </Card>
+  <Card title="Low Fees" icon="trending-down" href="#low-fees">
+    Transparent pricing saves you up to 30% compared to traditional methods.
+  </Card>
+</Columns>
+
+## Secure Payment Processing
+
+<Callout kind="info">
+  All transactions use AES-256 encryption and tokenization to safeguard your card details.
+</Callout>
+
+VCpay processes payments securely, ensuring no sensitive data leaves your device unencrypted. You connect your Russian Visa or Mastercard once, and we generate secure tokens for future use.
+
+```mermaid
+sequenceDiagram
+    You->>VCpay: Enter card details
+    VCpay->>Gateway: Tokenize (encrypted)
+    Gateway->>VCpay: Token ID
+    VCpay->>Service: Pay with token
+    Service->>VCpay: Success
+    VCpay->>You: Confirmation
+```
+
+This flow minimizes exposure. Review your transaction history anytime.
+
+## Automatic Currency Conversion
+
+Handle multi-currency payments seamlessly. VCpay detects the service's required currency (e.g., USD for Midjourney) and converts your RUB at interbank rates plus a minimal spread.
+
+<Tabs>
+  <Tab title="ChatGPT (USD)" icon="bot">
+    1 USD = ~95 RUB (real-time rate).
+  </Tab>
+  <Tab title="Claude (EUR)" icon="bot">
+    1 EUR = ~105 RUB (real-time rate).
+  </Tab>
+</Tabs>
+
+No manual calculations needed—you see the exact RUB cost before confirming.
+
+## Subscription Management Dashboard
+
+Access your dashboard at `https://dashboard.vcpay.com` to manage everything in one place.
+
+<Steps>
+  <Step title="Log In" icon="log-in">
+    Use your email and password.
+  </Step>
+  <Step title="View Subscriptions">
+    See active services, next billing dates, and costs.
+  </Step>
+  <Step title="Renew or Cancel">
+    One-click actions with instant confirmations.
+  </Step>
+</Steps>
+
+Customize notifications for renewals via email or Telegram.
+
+<Expandable title="Advanced Dashboard API" default-open="false">
+  Integrate programmatically with our API.
+
+  <CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.vcpay.com/v1/subscriptions', {
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  const subs = await response.json();
+  console.log(subs);
+  ```
+  ```bash
+  curl -H "Authorization: Bearer YOUR_API_KEY" \
+       https://api.vcpay.com/v1/subscriptions
+  ```
+  </CodeGroup>
+</Expandable>
+
+## Cost-Saving Fee Structure
+
+VCpay's pricing beats banks and intermediaries.
+
+| Feature              | VCpay Fee | Bank Average |
+|----------------------|-----------|--------------|
+| Conversion Spread    | 0.5%     | 3-5%        |
+| Transaction Fee      | 1.2%     | 2.5%+       |
+| Annual Subscriptions | Free renewal | Extra fees  |
+
+You save significantly on services like Cursor's $20/month plan.
+
+<Callout kind="tip">
+  Start with a test payment under 500 RUB to experience the savings firsthand.
+</Callout>
+
+These features make VCpay your go-to for international subscriptions. Link your card today and subscribe securely.

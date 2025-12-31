@@ -1,0 +1,119 @@
+---
+title: Quick Start Guide
+description: Get up and running with VCpay in minutes by creating an account and making your first payment for a foreign subscription.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+- A valid Russian bank card (Visa or Mastercard)
+- Access to your bank's mobile app for 3D Secure confirmation
+- An email address for account verification
+- The subscription details (e.g., ChatGPT Plus at `$20/month`)
+</Callout>
+
+VCpay supports payments to services like ChatGPT, Claude, Midjourney, and Cursor without currency conversion hassles.
+
+## Step-by-Step Setup
+
+Follow these steps to create your account, link your card, verify your identity, and make your first payment.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit [https://vcpay.com](https://vcpay.com) and click **Sign Up**.
+
+    Fill in your email and create a strong password. VCpay sends a verification code to your email.
+
+    Enter the code to activate your account. This takes under 2 minutes.
+  </Step>
+
+  <Step title="Link Russian Bank Card" icon="credit-card">
+    Go to **Wallet** > **Add Card** in your VCpay dashboard.
+
+    Enter your card details:
+    
+    | Field       | Example              |
+    |-------------|----------------------|
+    | Card Number | `4276 3800 0123 4567` |
+    | Expiry      | `12/27`              |
+    | CVV         | `123`                |
+
+    Confirm via your bank's 3D Secure push notification.
+  </Step>
+
+  <Step title="Complete Verification" icon="shield-check">
+    VCpay requires basic KYC for security.
+
+    Upload a photo of your passport or ID and a selfie. Processing takes 5-15 minutes.
+
+    Once approved, you'll see a green checkmark in your profile.
+  </Step>
+
+  <Step title="Make First Payment" icon="shopping-cart">
+    Select **Payments** > **New Subscription**.
+
+    Choose your service and enter details. See examples below.
+  </Step>
+</Steps>
+
+## Subscription Payment Examples
+
+Use the VCpay dashboard to pay for popular AI services. Select the amount and frequency.
+
+<Tabs>
+  <Tab title="ChatGPT Plus" icon="bot">
+    - Amount: `$20`
+    - Billing: Monthly
+    - Merchant: `OpenAI`
+
+    Click **Pay Now**. VCpay handles the RUB conversion at competitive rates (~`95 RUB/USD`).
+  </Tab>
+
+  <Tab title="Midjourney" icon="image">
+    - Amount: `$10` (Basic)
+    - Billing: Monthly
+    - Merchant: `Midjourney`
+
+    Enter your Discord-linked subscription details.
+  </Tab>
+
+  <Tab title="Claude Pro" icon="brain">
+    - Amount: `$20`
+    - Billing: Monthly
+    - Merchant: `Anthropic`
+
+    Provide your Claude account email for direct payment.
+  </Tab>
+</Tabs>
+
+<Callout kind="success">
+  Payments process in seconds. You'll receive a receipt email and dashboard history.
+</Callout>
+
+## Next Steps
+
+Explore more with VCpay:
+
+<Columns cols={3}>
+  <Card title="Supported Services" icon="globe" href="/services">
+    Full list of 50+ subscriptions including Netflix, Spotify, and more.
+  </Card>
+
+  <Card title="API Integration" icon="code" href="/api">
+    Automate payments programmatically.
+  </Card>
+
+  <Card title="Security Features" icon="lock" href="/security">
+    Learn about encryption and fraud protection.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Card declined?** Check your bank's foreign transaction limits.
+  - **Verification delayed?** Ensure clear photos; resubmit if needed.
+  - **Payment failed?** Funds must be available; try smaller amounts first.
+</Expandable>
+
+You're now ready to enjoy unrestricted access to global services!

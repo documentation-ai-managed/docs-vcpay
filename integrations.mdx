@@ -1,0 +1,196 @@
+---
+title: Integrations and Supported Services
+description: Learn how VCpay connects with popular international platforms to enable seamless payments from Russia.
+---
+
+## Overview
+
+VCpay integrates seamlessly with leading AI and creative platforms, allowing you to pay for subscriptions using Russian cards. Supported services include ChatGPT, Claude, Midjourney, and Cursor. You handle payments through VCpay's secure API or dashboard, bypassing regional restrictions.
+
+<Columns cols={2}>
+  <Card title="ChatGPT" icon="bot" href="#chatgpt">
+    Pay for Plus and Team plans effortlessly.
+  </Card>
+  <Card title="Claude" icon="cpu" href="#claude">
+    Subscribe to Pro features from Russia.
+  </Card>
+  <Card title="Midjourney" icon="image" href="#midjourney">
+    Access image generation subscriptions.
+  </Card>
+  <Card title="Cursor" icon="code" href="#cursor">
+    Unlock AI-powered code editor.
+  </Card>
+</Columns>
+
+## ChatGPT Payments
+
+Set up payments for ChatGPT subscriptions in minutes.
+
+<Steps>
+  <Step title="Create VCpay Account" icon="user-plus">
+    Sign up at `https://dashboard.example.com` and obtain your `{API_KEY}`.
+  </Step>
+  <Step title="Initiate Payment" icon="credit-card">
+    Use the Payments API to create a subscription link.
+  </Step>
+  <Step title="Redirect User" icon="arrow-right">
+    Send users to the payment URL for checkout.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/payments', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      amount: 20.00,
+      currency: 'USD',
+      service: 'chatgpt',
+      return_url: 'https://your-site.com/success'
+    })
+  });
+  const data = await response.json();
+  console.log(data.payment_url); // Redirect here
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/payments \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "amount": 20.00,
+      "currency": "USD",
+      "service": "chatgpt",
+      "return_url": "https://your-site.com/success"
+    }'
+  ```
+</CodeGroup>
+
+## Midjourney and Claude Subscriptions
+
+Configure subscriptions for creative and AI tools using platform-specific setups.
+
+<Tabs>
+  <Tab title="Midjourney" icon="image">
+    <ParamField path="service" param-type="string" required="true">
+      Set to `midjourney`.
+    </ParamField>
+    <ParamField query="plan" param-type="string">
+      Options: `basic`, `standard`, `pro`.
+    </ParamField>
+
+    ```javascript
+    // Example: Create Midjourney subscription
+    const midjourneyPayment = await fetch('https://api.example.com/v1/subscriptions', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+      body: JSON.stringify({
+        service: 'midjourney',
+        plan: 'standard',
+        interval: 'monthly'
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="Claude" icon="cpu">
+    <ParamField path="service" param-type="string" required="true">
+      Set to `claude`.
+    </ParamField>
+    <ParamField body="tier" param-type="string">
+      Options: `pro`.
+    </ParamField>
+
+    ```javascript
+    // Example: Claude Pro setup
+    const claudePayment = await fetch('https://api.example.com/v1/subscriptions', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+      body: JSON.stringify({
+        service: 'claude',
+        tier: 'pro'
+      })
+    });
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Test payments in sandbox mode first by adding `?sandbox=true` to API endpoints.
+</Callout>
+
+## Cursor and Other Services
+
+Integrate VCpay with Cursor for AI-assisted coding or extend to other platforms.
+
+```javascript
+// Cursor subscription example
+const cursorSub = {
+  service: 'cursor',
+  amount: 20.00,
+  currency: 'USD'
+};
+
+const response = await fetch('https://api.example.com/v1/payments', {
+  method: 'POST',
+  headers: {
+    'Authorization': `Bearer ${YOUR_API_KEY}`,
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(cursorSub)
+});
+```
+
+For unsupported services, use generic payments with custom metadata:
+
+<ParamField body="metadata" param-type="object">
+  Add `{service: 'custom', external_id: 'user123'}`.
+</ParamField>
+
+## Webhook Notifications
+
+Receive real-time updates on payment status via webhooks.
+
+Configure your endpoint at `https://your-webhook-url.com/webhook`.
+
+<Request show-lines="true">
+  ```javascript
+  // Verify webhook signature
+  const crypto = require('crypto');
+  const signature = crypto.createHmac('sha256', YOUR_WEBHOOK_SECRET)
+    .update(payload)
+    .digest('hex');
+  ```
+</Request>
+
+<Response tabs="success,error">
+  ```json
+  {
+    "event": "payment.succeeded",
+    "data": {
+      "id": "pay_abc123",
+      "amount": 20.00,
+      "status": "completed",
+      "service": "chatgpt"
+    }
+  }
+  ```
+
+  ```json
+  {
+    "event": "payment.failed",
+    "data": {
+      "id": "pay_xyz789",
+      "error": "card_declined"
+    }
+  }
+  ```
+</Response>
+
+<Callout kind="alert">
+  Always verify webhook signatures to prevent replay attacks. Use HMAC-SHA256 with your secret.
+</Callout>
+
+Verify integrations match VCpay's dashboard for compliance and reporting.
